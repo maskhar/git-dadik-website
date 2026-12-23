@@ -2,15 +2,47 @@
 
 import { Reveal } from './Reveal';
 import { Button } from './Button';
-import { FileText, BookOpen } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import Image from 'next/image';
 
 export const Download = () => {
-  const bookPlaceholders = [
-    { title: 'Buku Template 1' },
-    { title: 'Buku Template 2' },
-    { title: 'Buku Template 3' },
-    { title: 'Buku Template 4' },
+  const books = [
+    {
+      title: 'Balik Jungkir',
+      description: 'Perjalanan bisnis dari nol, naik, jatuh, dan bangkit kembali.',
+      cover: '/images/books/balik-jungkir.jpg',
+      checkout: 'https://lynk.id/dwchang/vrjxx5p4p2od',
+    },
+    {
+      title: 'W Method',
+      description: 'Metodologi membangun corporate brand dalam 46 tahapan, dari identifikasi hingga evaluasi.',
+      cover: '/images/books/w-method.jpg',
+      checkout: 'https://lynk.id/dwchang/kwv33rk7lk0j',
+    },
+    {
+      title: 'Doseen Desoon',
+      description: 'Panduan praktis desain dan masa depan pendidikan kreatif.',
+      cover: '/images/books/doseen-desoon.jpg',
+      checkout: 'https://lynk.id/dwchang/83822jg08do2',
+    },
+    {
+      title: 'Berpikir Miring',
+      description: 'Pola pikir kreatif yang out of the box untuk menemukan kemungkinan baru.',
+      cover: '/images/books/berpikir-miring.jpg',
+      checkout: 'https://lynk.id/dwchang/lv1447rj150m',
+    },
+    {
+      title: 'City Branding',
+      description: 'Membangun identitas kota dengan legitimasi internasional. Kota bukan sekadar logo.',
+      cover: '/images/books/city-branding.jpg',
+      checkout: 'https://lynk.id/dwchang/8v844mjn2jrp',
+    },
+    {
+      title: 'The Monetized City',
+      description: 'Bagaimana identitas dan kekuatan lokal menjadi nilai ekonomi daerah.',
+      cover: '/images/books/the-monetized-city.jpg',
+      checkout: 'https://lynk.id/dwchang/vx699qdv4pn0',
+    },
   ];
 
   return (
@@ -86,12 +118,12 @@ export const Download = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 max-w-6xl mx-auto mt-16">
-          {bookPlaceholders.map((book, index) => (
+          {books.map((book, index) => (
             <Reveal key={book.title} delay={0.5 + index * 0.1} width="100%">
               <div className="flex flex-col items-start space-y-6">
                 <div className="w-full flex justify-center md:justify-start mb-4">
-                  <div className="w-48 h-64 border-4 border-primary rounded-xl flex items-center justify-center bg-white shadow-lg">
-                    <BookOpen className="w-24 h-24 text-primary" />
+                  <div className="w-48 h-64 border-4 border-primary rounded-xl bg-white shadow-lg relative overflow-hidden">
+                    <Image src={book.cover} alt={`Sampul ${book.title}`} fill className="object-cover" />
                   </div>
                 </div>
 
@@ -100,14 +132,14 @@ export const Download = () => {
                 </h3>
 
                 <p className="text-lg text-text-body leading-relaxed">
-                  Deskripsi buku akan ditambahkan manual.
+                  {book.description}
                 </p>
 
                 <Button
-                  disabled
-                  className="bg-primary text-white min-w-[160px] cursor-not-allowed opacity-60 hover:scale-100"
+                  href={book.checkout}
+                  className="bg-primary text-white min-w-[160px] shadow-lg hover:shadow-xl transition-all"
                 >
-                  Segera Hadir
+                  Beli E-book — Rp29.000
                 </Button>
               </div>
             </Reveal>
