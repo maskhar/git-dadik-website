@@ -1,5 +1,6 @@
 services:
   web:
+    container_name: website-dadikwahyuchang
     build:
       context: .
     restart: unless-stopped
