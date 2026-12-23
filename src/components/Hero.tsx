@@ -7,7 +7,7 @@ import { HeroImageSlider } from './HeroImageSlider';
 
 export const Hero = () => {
   return (
-    <section id="home" className="min-h-screen pt-24 pb-12 flex items-center relative overflow-hidden bg-primary text-white">
+    <section id="home" className="min-h-svh pt-20 pb-8 flex items-center relative overflow-x-clip bg-primary text-white">
       <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center">
         {/* Left Content */}
         <motion.div 
@@ -22,7 +22,7 @@ export const Hero = () => {
               }
             }
           }}
-          className="space-y-6"
+          className="hero-copy space-y-4"
         >
           <motion.div 
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
@@ -33,7 +33,7 @@ export const Hero = () => {
           
           <motion.h1 
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight !text-white drop-shadow-sm"
+            className="hero-title text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight !text-white drop-shadow-sm"
           >
             Mitra Strategis Brand untuk Pemilik <span className="italic text-transparent [-webkit-text-stroke:2px_white]">Visioner</span>.
           </motion.h1>
@@ -47,7 +47,7 @@ export const Hero = () => {
           
           <motion.div 
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="grid gap-3 pt-4 sm:grid-cols-2 sm:gap-4"
+            className="hero-actions grid gap-2 pt-2 sm:grid-cols-2 sm:gap-2"
           >
             <Button 
               href="https://wa.me/6289621439416?text=Halo%20admin%2C%20saya%20ingin%20menjadwalkan%20sesi%20konsultasi%20branding%2C%20dapat%20info%20link%20dari%20website%20dadikwahyuchang.id"
@@ -145,7 +145,7 @@ export const Hero = () => {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="relative h-[500px] md:h-[600px] w-full hidden md:block" 
+          className="hero-visual relative h-[500px] md:h-[600px] w-full hidden md:block"
         >
           <HeroImageSlider />
           
